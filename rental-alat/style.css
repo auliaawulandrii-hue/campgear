@@ -1,0 +1,803 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+* {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(rgba(20, 35, 50, 0.65), rgba(15, 23, 30, 0.9)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1920') no-repeat center center fixed !important;
+    background-size: cover !important;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    overflow-x: hidden;
+}
+
+
+/* Sidebar Layout memanjang ke bawah */
+
+nav {
+    background-color: rgba(15, 23, 30, 0.85) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    width: 280px;
+    min-width: 280px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+nav .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px 30px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+}
+
+nav .brand h1 {
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+nav .brand h1 span {
+    color: #E07A5F;
+}
+
+nav .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    color: #A3B19B;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 12px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #FFFFFF;
+}
+
+nav a.active {
+    background-color: #E07A5F;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(224, 122, 95, 0.3);
+}
+
+nav .sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: auto;
+}
+
+nav .sidebar-footer a {
+    background-color: rgba(224, 122, 95, 0.15);
+    color: #E07A5F;
+}
+
+nav .sidebar-footer a:hover {
+    background-color: #E07A5F;
+    color: #FFFFFF;
+}
+
+.main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+header {
+    background-color: #FFFFFF;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E5E0D8;
+}
+
+header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B3B2B;
+    text-transform: capitalize;
+}
+
+header .user-badge {
+    background-color: #EAE6DF;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2F3E36;
+}
+
+main {
+    padding: 40px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.card {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(27, 59, 43, 0.03);
+    margin-bottom: 35px;
+    border: 1px solid #E5E0D8;
+}
+
+.card h3 {
+    color: #1B3B2B;
+    font-size: 18px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.form-inline input,
+.form-inline select {
+    padding: 12px 18px;
+    border: 2px solid #E5E0D8;
+    border-radius: 12px;
+    background-color: #FAFAFA;
+    color: #2F3E36;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-inline input:focus,
+.form-inline select:focus {
+    border-color: #1B3B2B;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(27, 59, 43, 0.08);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 15px;
+    border-radius: 14px;
+    border: 1px solid #E5E0D8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+th,
+td {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #1B3B2B;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    color: #4F5E55;
+    font-weight: 500;
+}
+
+tr {
+    border-bottom: 1px solid #E5E0D8;
+}
+
+tr:last-child {
+    border-bottom: none;
+}
+
+tr:hover {
+    background-color: #FDFDFD;
+}
+
+.btn-sm {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #E2ECE9;
+    color: #1B3B2B;
+}
+
+.btn-primary:hover {
+    background-color: #CBDCD6;
+}
+
+.btn-danger {
+    background-color: #FCEAEB;
+    color: #A63A50;
+}
+
+.btn-danger:hover {
+    background-color: #F9D4D7;
+}
+
+.btn-success {
+    background-color: #1B3B2B;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(27, 59, 43, 0.15);
+}
+
+.btn-success:hover {
+    background-color: #12281D;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 992px) {
+    body {
+        flex-direction: column;
+    }
+    nav {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 20px;
+        border-bottom: 4px solid #E07A5F;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+    nav .brand {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 15px;
+    }
+    nav .menu-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    nav a {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+    nav .sidebar-footer {
+        display: none;
+    }
+    header .user-badge {
+        display: none;
+    }
+    main {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-inline input,
+    .form-inline select,
+    .btn-sm {
+        width: 100%;
+    }
+}
+
+
+/* Layout Katalog Grid Alat Camping */
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.catalog-item {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E0D8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(27, 59, 43, 0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(27, 59, 43, 0.08);
+}
+
+.catalog-img-container {
+    width: 100%;
+    height: 180px;
+    background-color: #EAE6DF;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.catalog-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.stock-ready {
+    background-color: #D2E7D6;
+    color: #2D5237;
+}
+
+.stock-empty {
+    background-color: #FCEAEB;
+    color: #A63A50;
+}
+
+.catalog-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.catalog-category {
+    font-size: 11px;
+    font-weight: 700;
+    color: #E07A5F;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.catalog-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1B3B2B;
+    margin-bottom: 10px;
+}
+
+.catalog-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4F5E55;
+    margin-top: auto;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #F0EFEA;
+}
+
+.catalog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.catalog-actions .btn-sm {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+}
+
+
+/* Layout Split Form Penyewaan Kreatif */
+
+.rent-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+
+/* Grid Pilihan Alat */
+
+.rent-grid-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+
+/* Sembunyikan Input Radio Asli */
+
+.rent-radio {
+    display: none;
+}
+
+
+/* Label Kartu Alat yang Bisa Diklik */
+
+.rent-card-clickable {
+    background-color: #FAFAFA;
+    border: 2px solid #E5E0D8;
+    border-radius: 14px;
+    padding: 15px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rent-card-clickable:hover {
+    border-color: #1B3B2B;
+    background-color: #FFFFFF;
+}
+
+
+/* Gaya Ketika Kartu Dipilih (Checked) */
+
+.rent-radio:checked+.rent-card-clickable {
+    border-color: #E07A5F;
+    background-color: #FDF6F4;
+    box-shadow: 0 4px 15px rgba(224, 122, 95, 0.1);
+}
+
+.rent-card-clickable .tool-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1B3B2B;
+}
+
+.rent-card-clickable .tool-price {
+    font-size: 12px;
+    color: #7F8C82;
+    font-weight: 600;
+}
+
+
+/* Custom Grid untuk Pilihan Pelanggan */
+
+.customer-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.customer-badge-clickable {
+    background: #FAFAFA;
+    border: 1px solid #E5E0D8;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2F3E36;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rent-radio:checked+.customer-badge-clickable {
+    background: #1B3B2B;
+    color: #FFFFFF;
+    border-color: #1B3B2B;
+}
+
+
+/* Sempurnakan tampilan form vertikal */
+
+.form-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-vertical input {
+    width: 100%;
+}
+
+@media (max-width: 992px) {
+    .rent-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   PENYESUAIAN WARNA KONTEN AGAR TEMBUS PANDANG TAPI TETAP KONTRAS & RAPI
+   ========================================================================== */
+
+
+/* 1. MENGUBAH BACKGROUND CARD JADI KACA PUTIH TEBAL AGAR TULISAN GELAP TETAP TAJAM */
+
+.card,
+.dashboard-card,
+.stats-card,
+.main-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+
+/* 2. MEMASTIKAN SEMUA JUDUL & LABEL TETAP BERWARNA GELAP PROFESIONAL DI DALAM CARD */
+
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.card p,
+label,
+.form-side label {
+    color: #1B3B2B !important;
+}
+
+
+/* 3. MENYELARASKAN WARNA INPUT FORM AGAR BERSIH DAN KONTRAS */
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    border: 1px solid #CCCCCC !important;
+    background-color: #FFFFFF !important;
+    color: #333333 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #1B3B2B !important;
+}
+
+
+/* 4. MENGAMANKAN TAMPILAN TABEL DATA */
+
+table,
+.table {
+    background: #FFFFFF !important;
+    color: #333333 !important;
+}
+
+th {
+    background-color: #F8F9FA !important;
+    color: #2F3E36 !important;
+    border-bottom: 2px solid #E5E0D8 !important;
+}
+
+td {
+    border-bottom: 1px solid #E5E0D8 !important;
+    color: #4F5E55 !important;
+    background: #FFFFFF !important;
+}
+
+tr:hover td {
+    background-color: #3d4b59 !important;
+}
+
+
+/* ==========================================================================
+PERBAIKAN TOTAL: LOCK TEMA STATISTIK HANYA UNTUK HALAMAN DASHBOARD==========================================================================*/
+
+
+/* 1. MENGATUR LAYOUT UTAMA GRID KHUSUS UNTUK KOTAK STATISTIK DASHBOARD */
+
+.main-container main h2:contains("Dashboard")~div[style*="display: grid"],
+main>div[style*="display: grid"]:first-of-type {
+    gap: 25px !important;
+    margin-bottom: 35px !important;
+}
+
+
+/* 2. BERGAYA KACA PREMIUM HANYA UNTUK 4 KOTAK STATISTIK DI ATAS */
+
+main>div[style*="display: grid"]:first-of-type>div[style*="background-color"] {
+    background: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 16px !important;
+    padding: 24px 20px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+}
+
+
+/* Efek Hover Interaktif Khusus Kotak Statistik */
+
+main>div[style*="display: grid"]:first-of-type>div[style*="background-color"]:hover {
+    transform: translateY(-6px) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 16px 35px rgba(20, 35, 50, 0.2) !important;
+}
+
+
+/* 3. AKSEN SISI KIRI WARNA WARNI PADA 4 KARTU STATISTIK UTAMA */
+
+main>div[style*="display: grid"]:first-of-type>div:nth-child(1) {
+    border-left: 5px solid #1B3B2B !important;
+}
+
+main>div[style*="display: grid"]:first-of-type>div:nth-child(2) {
+    border-left: 5px solid #4CAC7C !important;
+}
+
+main>div[style*="display: grid"]:first-of-type>div:nth-child(3) {
+    border-left: 5px solid #E07A5F !important;
+}
+
+main>div[style*="display: grid"]:first-of-type>div:nth-child(4) {
+    border-left: 5px solid #2F3E36 !important;
+}
+
+
+/* 4. PENATAAN TEKS DESKRIPSI DI KOTAK STATISTIK */
+
+main>div[style*="display: grid"]:first-of-type>div p,
+main>div[style*="display: grid"]:first-of-type>div h4 {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    color: #7F8C82 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    margin-bottom: 10px !important;
+}
+
+
+/* 5. TIPOGRAFI DATA ANGKA DI KOTAK STATISTIK */
+
+main>div[style*="display: grid"]:first-of-type>div h2 {
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    color: #1B3B2B !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+main>div[style*="display: grid"]:first-of-type>div h2 span {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #7F8C82 !important;
+    margin-left: 4px !important;
+}
+
+
+/* ==========================================================================
+   PENYESUAIAN KHUSUS HALAMAN DATA ALAT (ALAT.PHP) - TEMA GLASS PREMIUM
+   ========================================================================== */
+
+
+/* 1. MENGUBAH FORM INPUT (SEBELAH KIRI) JADI KACA SAGE PASTEL */
+
+.form-side .card,
+main form .card {
+    background: rgba(240, 242, 240, 0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+    padding: 25px !important;
+}
+
+
+/* 2. MENGUBAH KOTAK CONTAINER KATALOG BARANG (SEBELAH KANAN) JADI KACA TRANSPARAN BENING */
+
+.catalog-side .card,
+main .catalog-side>div {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 16px !important;
+    padding: 28px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+
+/* Memaksa judul katalog sebelah kanan tetap berwarna putih agar kontras di atas background gelap */
+
+.catalog-side h3 {
+    color: #FFFFFF !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px !important;
+}
+
+
+/* 3. MENYELARASKAN KARTU BARANG INTERNAL (CATALOG-ITEM) DI DALAM GRID */
+
+.catalog-grid .catalog-item {
+    background: rgba(255, 255, 255, 0.9) !important;
+    /* Putih kaca tebal agar teks barang tajam */
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.catalog-grid .catalog-item:hover {
+    transform: translateY(-6px) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2) !important;
+}
+
+
+/* Memastikan teks judul dan detail di dalam kartu barang terbaca sangat tajam */
+
+.catalog-item .catalog-title {
+    color: #1B3B2B !important;
+    font-weight: 700 !important;
+}
+
+.catalog-item .catalog-category {
+    background: #E8F5E9 !important;
+    /* Hijau soft bersih */
+    color: #1B5E20 !important;
+}
+
+.catalog-item .catalog-price {
+    color: #E07A5F !important;
+    /* Warna terracotta khas penunjuk harga */
+    border-top: 1px dashed #E5E0D8 !important;
+}
+
+
+/* 4. MERAPIKAN ATRIBUT BADGE STOK (MENAMPILKAN STATUS SECARA ELEGAN TANPA EMOTICON) */
+
+.catalog-item .catalog-badge {
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+}
